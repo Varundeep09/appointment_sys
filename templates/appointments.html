@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Appointments</title>
+    <style>
+        body {
+            background: linear-gradient(120deg, #e0e7ff 0%, #f0fdfa 100%);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+            padding: 36px 32px 28px 32px;
+            animation: fadeIn 0.7s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h2 {
+            text-align: center;
+            color: #2d3a4b;
+            margin-bottom: 28px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: #f9fafb;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(79,140,255,0.04);
+        }
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+        }
+        th {
+            background: #4f8cff;
+            color: #fff;
+            font-weight: 600;
+        }
+        tr {
+            transition: background 0.2s;
+        }
+        tr:hover {
+            background: #e6f0ff;
+        }
+        .complete-btn {
+            background: linear-gradient(90deg, #1fc98e 0%, #0e8c6c 100%);
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 7px 16px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .complete-btn:hover {
+            background: linear-gradient(90deg, #0e8c6c 0%, #1fc98e 100%);
+            transform: scale(1.05);
+        }
+        .completed-row {
+            background: #e6f9ed !important;
+            color: #1a7f37;
+            text-decoration: line-through;
+        }
+    </style>
+    <script>
+        function markComplete(btn) {
+            const row = btn.closest('tr');
+            row.classList.add('completed-row');
+            btn.disabled = true;
+            btn.textContent = 'Completed';
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>All Booked Appointments</h2>
+        <table>
+            <tr>
+                <th>Name</th><th>Email</th><th>Date</th><th>Time</th><th>Reason</th><th>Booked At</th><th>Action</th>
+            </tr>
+            {% for appt in appointments %}
+            <tr>
+                <td>{{ appt.name }}</td>
+                <td>{{ appt.email }}</td>
+                <td>{{ appt.date }}</td>
+                <td>{{ appt.time }}</td>
+                <td>{{ appt.reason }}</td>
+                <td>{{ appt.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td><button class="complete-btn" onclick="markComplete(this)">Mark as Complete</button></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>
